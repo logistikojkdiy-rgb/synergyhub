@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Memuat Synergy+ UK3...</title>
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="icon" type="image/png" href="https://ik.imagekit.io/logojkdiy/Synergy%20Logo%20(1).png?updatedAt=1757835682833">
+    <link rel="apple-touch-icon" href="https://ik.imagekit.io/logojkdiy/Synergy%20Logo%20(1).png?updatedAt=1757835682833">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+            overflow: hidden; /* Mencegah scrolling saat splash screen */
+        }
+
+        /* --- Animasi --- */
+        .fade-in-up { 
+            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+        }
+        
+        .pulse-soft { 
+            animation: pulseSoft 3s ease-in-out infinite; 
+        }
+
+        .loading-bar-container {
+            width: 140px;
+            height: 4px;
+            background-color: #e2e8f0;
+            border-radius: 9999px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loading-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 40%;
+            background-color: #059669; /* emerald-600 */
+            border-radius: 9999px;
+            animation: loadingSwipe 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseSoft {
+            0%, 100% { transform: scale(1); opacity: 1; filter: drop-shadow(0 10px 15px rgba(5, 150, 105, 0.2)); }
+            50% { transform: scale(1.03); opacity: 0.9; filter: drop-shadow(0 20px 25px rgba(5, 150, 105, 0.4)); }
+        }
+
+        @keyframes loadingSwipe {
+            0% { transform: translateX(-100%); width: 20%; }
+            50% { width: 50%; }
+            100% { transform: translateX(250%); width: 20%; }
+        }
+
+        /* Ambient Glow Background */
+        .ambient-glow-1 {
+            position: absolute; top: -15%; left: -15%; width: 50vw; height: 50vw;
+            background: radial-gradient(circle, rgba(167, 243, 208, 0.6) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%; filter: blur(40px); animation: pulseSoft 4s infinite alternate; z-index: 0;
+        }
+        .ambient-glow-2 {
+            position: absolute; bottom: -15%; right: -15%; width: 60vw; height: 60vw;
+            background: radial-gradient(circle, rgba(186, 230, 253, 0.5) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%; filter: blur(50px); animation: pulseSoft 5s infinite alternate-reverse; z-index: 0;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen relative">
+
+    <div class="ambient-glow-1 max-w-md"></div>
+    <div class="ambient-glow-2 max-w-md"></div>
+
+    <div class="z-10 flex flex-col items-center fade-in-up">
+        <div class="relative mb-6">
+            <div class="absolute inset-0 bg-green-300 rounded-full blur-2xl opacity-40 pulse-soft"></div>
+            <img src="https://ik.imagekit.io/logojkdiy/Synergy%20Logo%20(1).png?updatedAt=1757835682833" alt="Logo Synergy+" class="w-32 h-32 md:w-40 md:h-40 relative z-10 pulse-soft">
+        </div>
+        
+        <h1 class="text-3xl md:text-4xl font-semibold text-green-800 tracking-tight mb-1">Synergy+</h1>
+        <p class="text-sm font-medium text-slate-500 tracking-[0.25em] uppercase mb-16">UK3 DIY</p>
+        
+        <div class="flex flex-col items-center">
+            <div class="loading-bar-container mb-3 shadow-inner">
+                <div class="loading-bar"></div>
+            </div>
+            <p class="text-[11px] font-medium text-slate-400 tracking-wide animate-pulse">Menyiapkan Ruang Kerja...</p>
+        </div>
+    </div>
+
+    <noscript>
+        <a href="https://script.google.com/macros/s/AKfycbx4mbd4NbgOnPfy1phdyXzfocVDXjBmFoTUS-qmZUCceUHkYFsSrVsyG0E1uhv48r5oDA/exec" class="mt-10 z-20 text-xs text-blue-500 underline">Klik di sini jika halaman tidak memuat otomatis.</a>
+    </noscript>
+
+    <script>
+        // Proses Redirect Otomatis
+        document.addEventListener('DOMContentLoaded', () => {
+            // URL Target Web App Apps Script Anda
+            const targetUrl = "https://script.google.com/macros/s/AKfycbx4mbd4NbgOnPfy1phdyXzfocVDXjBmFoTUS-qmZUCceUHkYFsSrVsyG0E1uhv48r5oDA/exec";
+            
+            // Waktu tunggu animasi dalam milidetik (3000 ms = 3 detik)
+            const splashDuration = 3000;
+
+            setTimeout(() => {
+                // Efek transisi keluar (fade out) sebelum pindah URL
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '0';
+                
+                // Melakukan pengalihan (replace agar tidak menumpuk di history back button)
+                setTimeout(() => {
+                    window.location.replace(targetUrl);
+                }, 500); // Tunggu setengah detik agar animasi fade out selesai
+                
+            }, splashDuration);
+        });
+    </script>
+</body>
+</html>
